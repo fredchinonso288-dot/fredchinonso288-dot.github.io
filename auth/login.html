@@ -28,6 +28,9 @@ button{
  font:inherit;font-weight:750;cursor:pointer
 }
 .secondary{background:#eee6ff;color:#4d2a91}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#3c4043;border:1px solid #dadce0;box-shadow:0 1px 2px #00000012}
+.google-btn:hover{background:#f8faff;border-color:#c8cdd3}
+.google-btn svg{flex-shrink:0}
 .link{background:none;color:#6136ad;padding:7px}
 .message{min-height:25px;color:#176c50}
 .error{color:#b42348}
@@ -54,8 +57,14 @@ button{
 <button id="submitBtn">Sign in</button>
 </form>
 
-<button id="googleBtn" class="secondary" type="button">
-Continue with Google
+<button id="googleBtn" class="secondary google-btn" type="button">
+<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+<path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.51h6.72a5.75 5.75 0 0 1-2.49 3.77v3.08h4.03c2.36-2.17 3.74-5.36 3.74-9.09z"/>
+<path fill="#34A853" d="M12 24c3.38 0 6.22-1.12 8.29-3.04l-4.03-3.08c-1.12.75-2.55 1.2-4.26 1.2-3.27 0-6.05-2.21-7.04-5.18H.8v3.18A12 12 0 0 0 12 24z"/>
+<path fill="#FBBC05" d="M4.96 13.9A7.2 7.2 0 0 1 4.58 12c0-.66.13-1.3.36-1.9V6.92H.8A12 12 0 0 0 0 12c0 1.94.46 3.78 1.28 5.08l3.68-2.86z"/>
+<path fill="#EA4335" d="M12 4.75c1.84 0 3.49.63 4.79 1.88l3.59-3.59C18.22 1.12 15.38 0 12 0A12 12 0 0 0 .8 6.92l4.14 3.18C5.95 6.96 8.73 4.75 12 4.75z"/>
+</svg>
+<span>Continue with Google</span>
 </button>
 
 <button id="forgotBtn" class="link" type="button">
@@ -68,14 +77,10 @@ Create an account
 
 <p id="message" class="message" aria-live="polite"></p>
 
-<p class="privacy">
-The Academy stores your name, email, registration date,
-last-seen time and basic Academy page-visit events for
-account administration. It does not record keystrokes
-or track activity outside the Academy.
-</p>
+<p class="privacy">By continuing, you agree to our <a href="../terms.html">Terms of Service</a> and acknowledge our <a href="../privacy.html">Privacy Policy</a>.</p>
 </main>
 
 <script type="module" src="./auth.js"></script>
 </body>
 </html>
+
