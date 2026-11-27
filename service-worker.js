@@ -1,4 +1,4 @@
-const CACHE_NAME = "apostle-academy-v3";
+const CACHE_NAME = "apostle-academy-v4";
 
 const FILES = [
   "./",
