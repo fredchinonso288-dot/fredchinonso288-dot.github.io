@@ -1,4 +1,4 @@
-﻿-- THE APOSTLE CYBERSECURITY ACADEMY
+-- THE APOSTLE CYBERSECURITY ACADEMY
 -- Run this entire script in Supabase SQL Editor.
 
 create table if not exists public.profiles (

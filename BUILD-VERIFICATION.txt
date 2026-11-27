@@ -1,0 +1,32 @@
+THE APOSTLE CYBERSECURITY ACADEMY — BUILD VERIFICATION
+Prepared: 2026-11-27
+
+Included in this release:
+- Existing Supabase email/Google authentication and profile guard.
+- Existing administrator dashboard and activity logging.
+- Account-scoped, device-local study timer and learning progress.
+- Automatic timer start on Academy entry; pause on hidden page, window blur, page exit.
+- Daily 2-hour and weekly 14-hour study targets.
+- 14-day guided study cycle.
+- 33 structured lessons across 11 learning tracks.
+- Account-protected Cybersecurity, Networking and Programming lesson portal.
+- Account-scoped lesson notes and progress.
+- Progress backup export includes dashboard, course library, lesson portal and lesson notes.
+- Updated privacy notice and terms.
+- UTF-8 text files without BOM and service-worker cache v5.
+
+Static checks completed:
+- Node.js syntax check passed for all 10 JavaScript files.
+- Syntax check passed for all 4 inline Academy scripts.
+- HTML parser found no duplicate IDs or missing local file references on the main pages.
+- CSS parser found no syntax errors in checked stylesheets and inline styles.
+- PWA manifest parsed as valid JSON.
+- Every service-worker precache entry exists in the release package.
+- No UTF-8 decoding errors, BOMs or known mojibake sequences found.
+
+Not performed:
+- No live Netlify deployment was made.
+- No live Supabase or Google OAuth sign-in test was performed.
+- No live administrator-account test was performed.
+
+The final authentication and deployment checks must be completed after publishing to the configured Netlify site.

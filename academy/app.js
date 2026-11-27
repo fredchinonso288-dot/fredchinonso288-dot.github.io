@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 
 /*
  APOSTLE PRAISE ACADEMY
@@ -574,7 +574,7 @@ programming: [
    PERSISTENT LEARNING DATA
 ====================================================== */
 
-const STORAGE_KEY = "ap_academy_v1";
+const STORAGE_KEY = "ap_academy_v1_" + window.__academyUser.id;
 
 function loadData() {
 
@@ -851,7 +851,7 @@ function openLesson(academy,index) {
 
     renderQuiz(academy,index);
 
-    const notes = localStorage.getItem("ap_notes_" + id);
+    const notes = localStorage.getItem("ap_notes_" + window.__academyUser.id + "_" + id);
 
     if(notes) {
         document.getElementById("lessonNotes").value = notes;
@@ -874,7 +874,7 @@ function saveNotes(id) {
 
     const notes = document.getElementById("lessonNotes").value;
 
-    localStorage.setItem("ap_notes_" + id,notes);
+    localStorage.setItem("ap_notes_" + window.__academyUser.id + "_" + id,notes);
 
     alert("Your lesson notes have been saved.");
 
