@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academy Login</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ padding:20px;background:linear-gradient(135deg,#17102f,#7540bd);
+ font:16px/1.5 "Segoe UI",Arial;color:#291c43
+}
+.card{
+ width:min(100%,460px);background:white;border-radius:22px;
+ padding:30px;box-shadow:0 20px 70px #10082166
+}
+h1{margin:0 0 8px}
+.muted{color:#766987}
+label{display:block;font-weight:650;margin:14px 0 6px}
+input{
+ width:100%;padding:13px;border:1px solid #d9cbea;
+ border-radius:10px;font:inherit
+}
+button{
+ width:100%;border:0;border-radius:24px;padding:13px;
+ margin-top:14px;background:#7540d9;color:white;
+ font:inherit;font-weight:750;cursor:pointer
+}
+.secondary{background:#eee6ff;color:#4d2a91}
+.link{background:none;color:#6136ad;padding:7px}
+.message{min-height:25px;color:#176c50}
+.error{color:#b42348}
+.privacy{font-size:12px;color:#766987;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+<h1 id="heading">Welcome back</h1>
+<p id="description" class="muted">Sign in to continue learning.</p>
+
+<form id="authForm">
+<div id="nameBox" hidden>
+<label for="fullName">Full name</label>
+<input id="fullName" maxlength="100" autocomplete="name">
+</div>
+
+<label for="email">Email address</label>
+<input id="email" type="email" required autocomplete="email">
+
+<label for="password">Password</label>
+<input id="password" type="password" required minlength="8" autocomplete="current-password">
+
+<button id="submitBtn">Sign in</button>
+</form>
+
+<button id="googleBtn" class="secondary" type="button">
+Continue with Google
+</button>
+
+<button id="forgotBtn" class="link" type="button">
+Forgot password?
+</button>
+
+<button id="switchBtn" class="link" type="button">
+Create an account
+</button>
+
+<p id="message" class="message" aria-live="polite"></p>
+
+<p class="privacy">
+The Academy stores your name, email, registration date,
+last-seen time and basic Academy page-visit events for
+account administration. It does not record keystrokes
+or track activity outside the Academy.
+</p>
+</main>
+
+<script type="module" src="./auth.js"></script>
+</body>
+</html>

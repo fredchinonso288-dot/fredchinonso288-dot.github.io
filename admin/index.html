@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academy Administrator Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4efff;color:#291c43;font:15px/1.5 "Segoe UI",Arial}
+header{background:#211348;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+main{max-width:1200px;margin:25px auto;padding:0 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:white;border:1px solid #e6dcf5;border-radius:15px;padding:18px;margin:14px 0;overflow:auto}
+.stat{font-size:30px;font-weight:800}
+button{border:0;border-radius:22px;padding:10px 15px;background:#7540d9;color:white;font-weight:700;cursor:pointer;margin:3px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #eee6fa}
+th{background:#faf8ff}
+.muted{color:#766987}
+</style>
+</head>
+<body>
+<header>
+<strong>THE APOSTLE ACADEMY · ADMIN</strong>
+<div>
+<button id="refreshBtn">Refresh</button>
+<button id="exportBtn">Export users CSV</button>
+<button id="logoutBtn">Sign out</button>
+</div>
+</header>
+
+<main>
+<h1>Academy usage overview</h1>
+<p class="muted">Last seen means the last recorded Academy visit. It is not live-presence monitoring.</p>
+
+<div class="stats">
+<section class="card"><div>Registered users</div><div class="stat" id="totalUsers">—</div></section>
+<section class="card"><div>Active accounts</div><div class="stat" id="activeUsers">—</div></section>
+<section class="card"><div>Seen today</div><div class="stat" id="seenToday">—</div></section>
+</div>
+
+<p id="status" class="muted">Loading...</p>
+
+<section class="card">
+<h2>Registered users</h2>
+<table>
+<thead><tr>
+<th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Registered</th><th>Last seen</th>
+</tr></thead>
+<tbody id="usersBody"></tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>Recent Academy activity</h2>
+<p class="muted">Shows sign-in events, Academy opens and internal section visits.</p>
+<table>
+<thead><tr><th>User</th><th>Event</th><th>Section</th><th>Time</th></tr></thead>
+<tbody id="eventsBody"></tbody>
+</table>
+</section>
+</main>
+
+<script type="module" src="./admin.js"></script>
+</body>
+</html>
