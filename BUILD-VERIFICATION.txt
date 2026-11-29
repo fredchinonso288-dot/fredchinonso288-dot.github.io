@@ -1,32 +1,36 @@
-THE APOSTLE CYBERSECURITY ACADEMY — BUILD VERIFICATION
-Prepared: 2026-11-27
+THE APOSTLE CYBERSECURITY ACADEMY — RELEASE VERIFICATION
+Build date: 2026-11-29
 
-Included in this release:
-- Existing Supabase email/Google authentication and profile guard.
-- Existing administrator dashboard and activity logging.
-- Account-scoped, device-local study timer and learning progress.
-- Automatic timer start on Academy entry; pause on hidden page, window blur, page exit.
-- Daily 2-hour and weekly 14-hour study targets.
-- 14-day guided study cycle.
-- 33 structured lessons across 11 learning tracks.
-- Account-protected Cybersecurity, Networking and Programming lesson portal.
-- Account-scoped lesson notes and progress.
-- Progress backup export includes dashboard, course library, lesson portal and lesson notes.
-- Updated privacy notice and terms.
-- UTF-8 text files without BOM and service-worker cache v5.
+CONTENT
+- 49 curriculum entries verified against the course arrays:
+  - Cybersecurity: 19
+  - Networking: 12
+  - Programming: 18
+- 49 expanded lesson records verified, with no missing course keys.
+- Each expanded lesson has an introduction, at least three teaching sections, a practical lab, command references where relevant, and three knowledge-check questions with answer explanations.
+- Dedicated modules include RHEL administration, Active Directory and Windows enterprise security, GRC, SOC, SIEM, digital forensics, incident response, cloud security, web application security and CTF practice.
 
-Static checks completed:
-- Node.js syntax check passed for all 10 JavaScript files.
-- Syntax check passed for all 4 inline Academy scripts.
-- HTML parser found no duplicate IDs or missing local file references on the main pages.
-- CSS parser found no syntax errors in checked stylesheets and inline styles.
-- PWA manifest parsed as valid JSON.
-- Every service-worker precache entry exists in the release package.
-- No UTF-8 decoding errors, BOMs or known mojibake sequences found.
+STATIC TECHNICAL CHECKS
+- Node.js syntax checks passed for all JavaScript files.
+- Inline scripts in the HTML pages passed Node syntax checks.
+- Local HTML resource references checked: no missing local references found.
+- UTF-8 text files normalised without a BOM; known mojibake marker scan returned no matches.
+- PWA manifest JSON parsed successfully.
+- Service-worker precache entries checked against files in the release.
+- Archive integrity test passed after packaging.
 
-Not performed:
-- No live Netlify deployment was made.
-- No live Supabase or Google OAuth sign-in test was performed.
-- No live administrator-account test was performed.
+STUDY TIMER DESIGN
+- Timer is account-scoped and browser/device-local; it does not sync across devices.
+- Automatic start on authenticated dashboard/course-portal entry.
+- Pause on page hide/page exit; 30-second heartbeat and bounded stale-session recovery.
+- Per-device tab lock and storage-event handling reduce duplicate counting across tabs.
+- This is a local study tracker, not an authoritative attendance record.
 
-The final authentication and deployment checks must be completed after publishing to the configured Netlify site.
+NOT CLAIMED / STILL REQUIRES LIVE TESTING
+- No live Google OAuth sign-in test was performed in this build environment.
+- No live Supabase profile/admin permissions test was performed.
+- No Netlify deployment was performed.
+- Browser rendering, service-worker installation and phone-specific behaviour must be checked on the deployed site.
+- CSS parsing checks passed for the root stylesheet and both Academy stylesheets.
+- Local static HTTP checks returned HTTP 200 for the dashboard, course portal, new lesson/timer scripts, login, admin and legal pages.
+- A headless Chromium interaction test was attempted, but the execution environment blocked navigation to the local test server (`ERR_BLOCKED_BY_ADMINISTRATOR`). Therefore no browser-interaction or live-auth success is claimed here.

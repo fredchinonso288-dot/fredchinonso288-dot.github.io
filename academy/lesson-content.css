@@ -1,0 +1,29 @@
+.deep-lesson{max-width:1000px;margin:0 auto;padding:22px;background:#fff;color:#202b3a;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 10px 30px #12243a12;line-height:1.75}
+.deep-lesson h1{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:12px 0;color:#18243a}
+.deep-lesson h2{margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid #e3eaf2;color:#293c58}
+.deep-lesson h3{margin:0 0 8px;color:#263c57}
+.lesson-topline{display:flex;gap:9px;flex-wrap:wrap;font-size:12px;color:#53647a}
+.lesson-topline span{background:#eef4fb;padding:5px 10px;border-radius:20px}
+.lesson-lead{font-size:17px;color:#4c5d72;background:#f4f7fb;padding:16px;border-left:4px solid #6541bd;border-radius:8px}
+.teaching-section{padding:15px 0;border-bottom:1px solid #edf1f6}
+.teaching-section p,.command-list p{margin:5px 0;color:#47566a}
+.command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.command-list article{border:1px solid #dfe7f0;border-radius:12px;padding:13px;min-width:0;background:#fbfcfe}
+.command-list small{font-weight:700;color:#5d4a94}
+.command-list pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#152237;color:#eff6ff;padding:12px;border-radius:8px;overflow-x:auto}
+.command-list button,.deep-lesson button{border:0;border-radius:9px;background:#6440b3;color:#fff;padding:9px 13px;font-weight:700;cursor:pointer;margin:6px 5px 6px 0}
+.deep-lesson button:focus,.deep-lesson textarea:focus{outline:3px solid #c5b5ed;outline-offset:2px}
+.lab-panel{padding:16px;background:#f4f8fc;border:1px solid #dce6f1;border-radius:13px}
+.deep-lesson textarea{display:block;width:100%;max-width:100%;padding:12px;border:1px solid #b9c7d8;border-radius:9px;font:inherit;margin:8px 0}
+.deep-question{border:1px solid #dfe7f0;border-radius:12px;margin:12px 0;padding:12px}
+.deep-question legend{font-weight:700;padding:0 5px}
+.deep-question label{display:block;padding:6px 3px;cursor:pointer}
+#deepQuizResult{padding:12px;margin-top:12px;background:#f2f6fb;border-radius:10px}
+.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid #e3eaf2}
+.lesson-actions .back-btn{background:#e9eef5;color:#28394e}
+.portal-account{position:sticky;top:0;z-index:20;background:#101b2b;color:#fff;padding:9px 5%;display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:13px}
+.portal-account button{border:0;border-radius:20px;padding:6px 12px;background:#32d6a0;color:#06251d;font-weight:700;cursor:pointer}
+@media(max-width:700px){.deep-lesson{padding:15px}.command-list{grid-template-columns:1fr}.lesson-lead{font-size:15px}}
+
+.portal-dashboard-link{align-self:center;color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:20px;padding:7px 12px;font-size:13px}
+.portal-admin-link{color:#d9c9ff;text-decoration:none;font-size:13px;padding:5px 8px}

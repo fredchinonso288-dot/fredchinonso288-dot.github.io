@@ -195,7 +195,28 @@ cyber: [
 "Report writing."],
 "Solve an authorized beginner CTF challenge.",
 "Document your methodology.",
-"Explain the vulnerability and remediation."]
+"Explain the vulnerability and remediation."],
+
+["Red Hat Enterprise Linux Administration","Intermediate",
+"Administer RHEL systems securely using package, service, network, firewall and SELinux controls.",
+["dnf and rpm package management.","systemd and journalctl.","Users, groups and sudo.","File permissions and ACLs.","firewalld zones and services.","SELinux modes, contexts and troubleshooting.","nmcli networking and system inspection."],
+"Explain how RHEL services and security controls are managed.",
+"Inspect a service, review its journal and verify SELinux/firewalld status in your own VM.",
+"Produce a short RHEL administration checklist with evidence."],
+
+["Active Directory and Windows Enterprise Security","Advanced",
+"Understand centralised identity, domain services, group policy and Windows security monitoring.",
+["Active Directory Domain Services and domain controllers.","Users, groups and organisational units.","Kerberos authentication and NTLM considerations.","Group Policy and security baselines.","Windows Event Logs and account auditing.","Least privilege and privileged access."],
+"Explain how a domain user authenticates and receives policy.",
+"Build a diagram of a fictional domain and identify three controls for protecting privileged accounts.",
+"Write a Windows enterprise identity security review."],
+
+["Governance, Risk and Compliance (GRC)","Advanced",
+"Connect cybersecurity controls to business risk, governance, policy and audit evidence.",
+["Governance roles and accountability.","Risk identification, likelihood and impact.","Risk treatment and acceptance.","Policies, standards and procedures.","Control mapping and audit evidence.","NIST CSF, ISO 27001 concepts and compliance scope."],
+"Distinguish a threat, vulnerability, risk, control and compliance requirement.",
+"Create a five-row risk register for a fictional organisation and map each risk to a control.",
+"Prepare a concise GRC assessment with assumptions and evidence gaps."]
 ],
 
 network: [
@@ -574,7 +595,11 @@ programming: [
    PERSISTENT LEARNING DATA
 ====================================================== */
 
-const STORAGE_KEY = "ap_academy_v1_" + window.__academyUser.id;
+const accountId = window.__academyUser?.id;
+if (!accountId) throw new Error("Sign in is required to load Academy progress.");
+let deviceId = localStorage.getItem("ap_academy_device_id");
+if (!deviceId) { deviceId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random().toString(16).slice(2)); localStorage.setItem("ap_academy_device_id", deviceId); }
+const STORAGE_KEY = "ap_academy_v2_" + accountId + "_" + deviceId;
 
 function loadData() {
 
@@ -851,7 +876,7 @@ function openLesson(academy,index) {
 
     renderQuiz(academy,index);
 
-    const notes = localStorage.getItem("ap_notes_" + window.__academyUser.id + "_" + id);
+    const notes = localStorage.getItem("ap_notes_" + accountId + "_" + id);
 
     if(notes) {
         document.getElementById("lessonNotes").value = notes;
@@ -874,7 +899,7 @@ function saveNotes(id) {
 
     const notes = document.getElementById("lessonNotes").value;
 
-    localStorage.setItem("ap_notes_" + window.__academyUser.id + "_" + id,notes);
+    localStorage.setItem("ap_notes_" + accountId + "_" + id,notes);
 
     alert("Your lesson notes have been saved.");
 

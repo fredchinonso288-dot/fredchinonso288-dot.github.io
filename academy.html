@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#211348">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>The Apostle Cybersecurity Academy</title>
 <style>
 :root{--bg:#f4efff;--panel:#fff;--ink:#291c43;--muted:#766987;--purple:#7540d9;--line:#e6dcf5;--green:#0b9e70}
@@ -66,37 +65,6 @@ textarea{width:100%;min-height:100px;padding:12px;border:1px solid var(--line);b
 footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 @media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}nav{position:static;display:flex;overflow-x:auto;gap:3px}nav a{white-space:nowrap}.w8,.w7,.w6,.w5,.w4{grid-column:span 12}.days{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:500px){.modules{grid-template-columns:1fr}.ring{width:180px;height:180px}.time{font-size:23px}}
-
-
-/* Complete course library */
-.library-toolbar{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin:14px 0}
-.library-toolbar input,.library-toolbar select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.library-progress{margin:12px 0 18px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#faf8ff}
-.library-progress>div:first-child{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.library-progress .bar{height:10px}
-.learning-library{display:grid;gap:12px}
-.library-track{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
-.library-track>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:15px 16px;background:#f8f4ff}
-.library-track>summary::-webkit-details-marker,.library-lesson>summary::-webkit-details-marker{display:none}
-.library-track>summary strong{display:block}
-.library-track>summary small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
-.library-chevron{font-size:20px;color:var(--purple)}
-.library-track[open]>.library-track-intro{display:block}
-.library-track-intro{margin:12px 16px;color:var(--muted);font-size:14px}
-.library-lesson{margin:0 12px 10px;border:1px solid #eee7f7;border-radius:11px;overflow:hidden}
-.library-lesson>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;cursor:pointer;font-weight:700;background:#fff}
-.lesson-state{font-size:12px;color:var(--purple);font-weight:700;white-space:nowrap}
-.lesson-content{padding:0 14px 15px}
-.lesson-content h4{margin:14px 0 5px;color:#56318d}
-.lesson-content p{margin:4px 0 9px}
-.command-list{display:grid;gap:8px}
-.command-list article{border:1px solid #eee7f7;border-radius:9px;padding:10px;background:#fbfaff}
-.command-list small{display:block;color:var(--purple);font-weight:700;margin-bottom:5px}
-.command-list code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#211b31;color:#f6edff;padding:9px;border-radius:7px;font-size:13px}
-.command-list p{font-size:13px;color:var(--muted);margin:7px 0 0}
-.lesson-safety{border-left:3px solid #0b9e70;padding:8px 10px;background:#f1fbf7;border-radius:4px;font-size:13px}
-@media(max-width:650px){.library-toolbar{grid-template-columns:1fr}.library-track>summary,.library-lesson>summary{align-items:flex-start}}
-
 </style>
 <style id="APOSTLE_SUPABASE_AUTH_GUARD">
 body{visibility:hidden}
@@ -137,7 +105,6 @@ window.__academyAuthReady = new Promise(resolve => {
 <a href="#timetable">▦ 14-day timetable</a>
 <a href="#rewards">🏆 Rewards and XP</a>
 <a href="#lessons">▣ Learning modules</a>
-<a href="#course-library">📚 Complete course library</a>
 <a href="#quiz">? Knowledge tests</a>
 <a href="#ctf">⚑ CTF challenge</a>
 <a href="#resources">↗ Official resources</a>
@@ -267,16 +234,16 @@ xmlns="http://www.w3.org/2000/svg">
 <div class="grid">
 <section class="card w8" id="timer">
 <h2>◉ Your circular 14-hour stopwatch</h2>
-<p class="muted">The timer starts when you enter the signed-in Academy and pauses when you leave the page or switch away. Time is stored on this device only.</p>
+<p class="muted">Your timer starts automatically while this Academy is open and pauses when you leave the page or switch away. Time is kept on this device for this signed-in account.</p>
 <div class="timer">
 <div class="ring" id="ring"><div><span class="time" id="clock">00:00:00</span><br><small>of 14 hours</small></div></div>
 <div>
 <div class="stat" id="weekly">0h 0m</div>
-<div class="muted">This week's study time</div><div class="muted" id="dailyStudy">Today: 0h 0m / 2h</div>
+<div class="muted">This week's study time</div>
 <div class="bar"><span id="progress"></span></div>
 <p id="timerMessage">Ready when you are.</p>
-<button class="btn green" id="start">▶ Resume timer</button>
-<button class="btn secondary" id="pause">Ⅱ Pause</button>
+<button class="btn green" id="start" hidden>▶ Resume</button>
+<button class="btn secondary" id="pause">Ⅱ Pause study</button>
 <button class="btn red" id="reset">Reset week</button>
 </div>
 </div>
@@ -314,6 +281,8 @@ xmlns="http://www.w3.org/2000/svg">
 
 <section class="card w6" id="lessons">
 <h2>▣ Your learning modules</h2>
+<p class="muted">Open the full course portal for detailed teaching notes, command explanations, practical labs, saved evidence and knowledge checks.</p>
+<a class="btn" href="./academy/index.html">Open the full Learning Academy →</a>
 <div class="modules">
 <div class="module"><strong>🪟 Windows CMD</strong><small>Files, processes, services, IP configuration and troubleshooting.</small></div>
 <div class="module"><strong>⌨️ PowerShell</strong><small>Cmdlets, pipelines, objects, scripting and event logs.</small></div>
@@ -327,23 +296,7 @@ xmlns="http://www.w3.org/2000/svg">
 <div class="module"><strong>🧾 Digital forensics</strong><small>Evidence, hashes, metadata and timelines.</small></div>
 <div class="module"><strong>🐍 Python and Git</strong><small>Automation, scripting, GitHub and documentation.</small></div>
 <div class="module"><strong>☁️ Cloud and DevSecOps</strong><small>Cloud foundations, secure pipelines and deployment.</small></div>
-<div class="module"><strong>🏢 Enterprise security and GRC</strong><small>Active Directory, IAM, risk registers, policies, audit evidence and compliance.</small></div>
-<div class="module"><strong>🔐 Cloud security</strong><small>Cloud IAM, network and storage security, audit logs and response.</small></div>
 </div>
-<p class="muted" style="margin-top:14px">Open the structured lesson portal for searchable Cybersecurity, Networking and Programming course modules, lesson quizzes and achievement tracking.</p>
-<a class="btn" href="./academy/index.html">Open full course portal →</a>
-</section>
-
-<section class="card w12" id="course-library">
-<h2>📚 Complete course library</h2>
-<p class="muted">Structured lessons across foundations, Windows, PowerShell, Linux/RHEL, networking, packet analysis, SOC, web security, forensics, GRC, cloud and programming. Each lesson includes explanations, why the topic matters, commands with their purpose, a practical lab and a knowledge check.</p>
-<div class="library-toolbar">
-<input id="librarySearch" type="search" placeholder="Search lessons, commands or concepts…" aria-label="Search course library">
-<select id="libraryTrack" aria-label="Filter course track"><option value="all">All learning tracks</option></select>
-</div>
-<div class="library-progress"><div><strong>Course progress</strong><span id="libraryProgress">0 lessons completed</span></div><div class="bar"><span id="libraryProgressBar"></span></div></div>
-<div id="learningLibrary" class="learning-library"></div>
-<p class="muted">Progress for this library is saved in this browser on this device and is isolated by signed-in account. It is not synced between devices.</p>
 </section>
 
 <section class="card w6" id="quiz">
@@ -370,7 +323,7 @@ xmlns="http://www.w3.org/2000/svg">
 <p><strong>Beginner networking challenge: Read the connection.</strong></p>
 <p>A lab computer connects to a web server at <code>192.0.2.20</code> on TCP destination port <code>443</code>. You observe a completed TCP three-way handshake.</p>
 <p>Identify the transport protocol, likely service and the three handshake flags in order. Explain what each flag does.</p>
-<p class="muted">No solution is displayed here. Attempt the challenge first, explain your reasoning in your own words, and use only authorised lab environments.</p>
+<p class="muted">Hint: SYN, SYN-ACK, ACK. This is a learning scenario; practise only in authorised labs.</p>
 <textarea id="ctfNotes" placeholder="Write your reasoning here..."></textarea>
 <button class="btn" id="saveCtf">Save challenge notes</button>
 <button class="btn green" id="finishCtf">Mark CTF completed (+50 XP)</button>
@@ -402,7 +355,7 @@ xmlns="http://www.w3.org/2000/svg">
 <span id="notesMessage" class="muted"></span>
 </section>
 </div>
-<footer>The Apostle Cybersecurity Academy • Learn ethically. Practise safely. Document honestly.<br>Study time, lesson notes and learning progress are stored locally on this device for the signed-in account. They do not sync to other devices. Export a backup to preserve your progress.</footer>
+<footer>The Apostle Cybersecurity Academy • Learn ethically. Practise safely. Document honestly.<br>Study data is stored in this browser. Export a backup to preserve it.</footer>
 </main>
 </div>
 
@@ -412,26 +365,31 @@ await window.__academyAuthReady;
 if (!window.__academyUser) return;
 "use strict";
 const $ = id => document.getElementById(id);
-const STORE = "apostleAcademy_v2_" + window.__academyUser.id;
-const NOTE = "apostleAcademyJournal_v2_" + window.__academyUser.id;
-const CTF_NOTE = "apostleAcademyCtfNotes_v2_" + window.__academyUser.id;
+let deviceId = localStorage.getItem("apostle_academy_timer_device");
+if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem("apostle_academy_timer_device",deviceId);}
+const STORE = "apostleAcademy_v3_" + window.__academyUser.id + "_" + deviceId;
+const HEARTBEAT = STORE + "_heartbeat";
+const TAB_ID = sessionStorage.getItem(STORE + "_tab") || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random());
+sessionStorage.setItem(STORE + "_tab", TAB_ID);
+const LOCK_KEY = STORE + "_active_tab";
+const NOTE = "apostleAcademyJournal_v3_" + window.__academyUser.id + "_" + deviceId;
 const TARGET = 14 * 60 * 60 * 1000;
 
 const curriculum = [
-["Cybersecurity foundations","Understand the CIA triad, assets, threats, vulnerabilities, risk, security controls, operating systems and the difference between authentication and authorisation.","Inspect your own computer's OS, hostname and current account. Build a one-page risk register for one device. Explain one preventive and one detective control."],
-["Windows CMD and PowerShell","Learn Windows identity and network inventory, files, processes, services, PowerShell cmdlets, objects, pipelines and help.","Run whoami, hostname, ipconfig /all, Get-Process and Get-Service. Create a short PowerShell inventory report and explain every command used."],
-["Linux and Red Hat foundations","Study Linux filesystem layout, users, groups, ownership, permissions, package management, systemd and logs.","In your own Linux/RHEL-compatible VM, practise pwd, ls -la, id, chmod, dnf check-update, systemctl status and journalctl. Record the result and purpose of each command."],
-["Networking and OSI/TCP-IP","Understand encapsulation, Ethernet frames, MAC addresses, IP packets, TCP/UDP, routing, gateways and common ports.","Draw a network path from your laptop to a website. Identify the local interface, default gateway, DNS resolver, transport protocol and destination port."],
-["IPv4, subnetting, DNS and DHCP","Learn CIDR, network and broadcast addresses, private ranges, DNS record types, DHCP leases, VLANs and routing tables.","Calculate the usable range for 192.168.10.64/26. Use dig or Resolve-DnsName and inspect your route table. Explain DNS versus DHCP."],
-["Wireshark and tcpdump","Read packet headers, TCP handshakes, DNS queries, ICMP traffic and display filters. Understand capture scope and privacy.","Capture traffic generated by your own lab machine. Use dns, icmp or tcp.flags.syn == 1 && tcp.flags.ack == 0 as display filters. Document three packets."],
-["Weekly review and practical assessment","Consolidate days 1–6, revisit weak areas, practise note-taking and produce a short evidence-based technical report.","Complete the knowledge checks. Submit a one-page network and host baseline with commands, observations, interpretation and limitations."],
-["HTTP, web security and Burp Suite","Understand requests, responses, methods, status codes, cookies, sessions, TLS, authentication and server-side access control.","Use browser developer tools or Burp with PortSwigger's authorised training labs. Record one request and response. Do not test unrelated public websites."],
-["Nmap, Suricata and Snort","Study authorised asset discovery, ports, service detection, IDS/IPS concepts, rule matching, alert validation and false positives.","Scan only your isolated lab subnet. Review a Suricata test alert in fast.log or eve.json and document source, destination, signature and timestamp."],
-["SOC analyst and SIEM operations","Learn alert triage, event sources, log normalisation, correlation, detection logic, severity, escalation and incident timelines.","Analyse a fictional repeated-login alert. Write a triage note containing evidence, affected identity/host, confidence, impact, missing data and next action."],
-["Digital forensics and incident response","Study evidence preservation, chain of custody, SHA-256 hashes, file metadata, timelines and the response lifecycle.","Hash a harmless lab file, verify a copy, build a short timeline and write a chain-of-custody entry. Separate facts from hypotheses."],
-["Enterprise security and GRC","Understand Active Directory, least privilege, privileged groups, policies, standards, procedures, risk registers, audit evidence and control testing.","Design a role-based access matrix and a five-row risk register for a fictional organisation. Define an owner, evidence and review frequency for one control."],
-["Cloud security and programming","Learn shared responsibility, cloud IAM, network/storage controls, audit logging, Python automation, Git documentation and secure web fundamentals.","Review a sample cloud IAM policy for wildcard permissions. Write a small Python script that reads a sample CSV and reports row counts. Document it in a README."],
-["CTF, capstone and professional review","Apply networking, Linux, web, investigation and reporting skills. Review the full 14-day cycle and identify the next learning track.","Attempt the beginner CTF challenge without viewing a solution first. Document your reasoning, evidence, result, remediation and what you would investigate next."]
+["Cybersecurity foundations","Understand confidentiality, integrity, availability, operating systems, accounts and the security analyst's role.","Inspect Windows System Information. Identify your OS version and explain the CIA triad."],
+["Windows CMD","Learn navigation, files, processes, services, IP configuration and network troubleshooting.","Practise whoami, hostname, ipconfig /all, ping and tracert."],
+["PowerShell","Understand cmdlets, objects, pipelines, variables, help and safe scripts.","Practise Get-Help, Get-Location, Get-ChildItem and Get-Process."],
+["Linux fundamentals","Learn the filesystem, users, groups, permissions, processes and package management.","Practise pwd, ls, cd, cat, grep, chmod and sudo in your own VM."],
+["Red Hat administration","Explore dnf, rpm, systemctl, journalctl, nmcli, firewalld and SELinux.","Inspect the OS release and a service's status in your lab."],
+["Networking foundations","Study OSI, TCP/IP, IPv4, subnet masks, gateways, MAC addresses and routing.","Draw a lab network diagram and calculate a small subnet."],
+["Protocols and services","Understand DNS, DHCP, HTTP/S, SSH, SMTP, TCP, UDP and common ports.","Use nslookup or Resolve-DnsName and interpret the result."],
+["Packet analysis","Read packet headers, TCP handshakes, DNS queries and HTTP exchanges.","Open an authorised capture in Wireshark and apply a display filter."],
+["Web security and Burp Suite","Learn requests, responses, cookies, sessions, authentication and web risks.","Use PortSwigger's legal training labs and inspect a test request."],
+["Network security tools","Study Nmap, Suricata, Snort, IDS/IPS rules, alerts and defensive scanning.","Review your own Suricata logs and explain a test event."],
+["SOC analyst practice","Learn alert triage, event logs, SIEM concepts, indicators and incident response.","Write an incident timeline from a lab event."],
+["Digital forensics","Study evidence integrity, hashes, metadata, timelines and safe evidence handling.","Calculate a file hash and explain why integrity matters."],
+["Python, Git and cloud","Practise Python basics, Git commits, GitHub documentation and cloud security.","Write a small Python script and document it in Git."],
+["CTF and review","Consolidate learning with beginner CTF tasks and certification-style revision.","Attempt a beginner CTF challenge before looking at hints."]
 ];
 
 const levels = [
@@ -454,11 +412,17 @@ const today = () => {
 };
 const fresh = () => ({
  xp:0,completed:[],quizAwards:[],ctfDone:false,weeklyBonus:[],
- week:monday(),entries:{},runningSince:null,activeDate:null
+ week:monday(),entries:{},runningSince:null,activeDate:null,manualPause:false
 });
 let data;
-try { data = JSON.parse(localStorage.getItem(STORE)) || fresh(); }
-catch { data = fresh(); }
+const legacyStore = "apostleAcademy_v2_" + window.__academyUser.id;
+try {
+ const currentSaved = localStorage.getItem(STORE);
+ const legacySaved = localStorage.getItem(legacyStore);
+ data = JSON.parse(currentSaved || legacySaved) || fresh();
+ // Preserve the signed-in account's older dashboard progress on this device.
+ if(!currentSaved && legacySaved){data.runningSince=null;data.activeDate=null;data.manualPause=false;localStorage.setItem(STORE,JSON.stringify(data));}
+} catch { data = fresh(); }
 if (!data.entries) data = fresh();
 if (!data.completed) data.completed=[];
 if (!data.quizAwards) data.quizAwards=[];
@@ -467,163 +431,92 @@ if (!data.entries) data.entries={};
 function save(){localStorage.setItem(STORE,JSON.stringify(data));}
 function award(points){data.xp+=points;save();renderRewards();}
 function currentWeek(){return monday();}
-// The timer is local to this signed-in account and this browser/device.
-// A short local lease prevents two open tabs on the same device double-counting.
-const TIMER_LOCK = STORE + "_timer_lock";
-const TAB_ID = (crypto.randomUUID ? crypto.randomUUID() : "tab-" + Date.now() + "-" + Math.random().toString(16).slice(2));
-const TIMER_LEASE_MS = 15000;
-let timerActive = false;
-let timerLastTick = 0;
-let timerInterval = null;
-let timerBlockedByOtherTab = false;
-
 function totalTime(){
- return Object.values(data.entries).reduce((a,b)=>a+(Number(b)||0),0);
+ return Object.values(data.entries).reduce((a,b)=>a+b,0) +
+ (data.runningSince ? Math.max(0,Date.now()-data.runningSince) : 0);
 }
-function readTimerLock(){
- try{return JSON.parse(localStorage.getItem(TIMER_LOCK)||"null");}catch{return null;}
+function format(ms){
+ let s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+ return [h,m,sec].map(x=>String(x).padStart(2,"0")).join(":");
 }
-function ownsTimerLock(){
- const lock=readTimerLock();
- return !!lock && lock.tabId===TAB_ID;
+function commitElapsed(maxGap=35000){
+ if(!data.runningSince)return;
+ try{const lock=JSON.parse(localStorage.getItem(LOCK_KEY)||"null");if(lock && lock.tab!==TAB_ID && Date.now()-Number(lock.at)<45000)return;}catch{}
+ const now=Date.now(), beat=Number(localStorage.getItem(HEARTBEAT)||data.runningSince);
+ const end=Math.min(now,beat+maxGap);
+ const elapsed=Math.max(0,end-data.runningSince);
+ const key=data.activeDate||today();
+ data.entries[key]=(data.entries[key]||0)+elapsed;
+ data.runningSince=null;data.activeDate=null;
+ localStorage.removeItem(HEARTBEAT);
+ try{const lock=JSON.parse(localStorage.getItem(LOCK_KEY)||"null");if(lock?.tab===TAB_ID)localStorage.removeItem(LOCK_KEY);}catch{}
+ save();
 }
-function addElapsed(ms){
- if(ms<=0)return;
- const key=today();
- data.entries[key]=(data.entries[key]||0)+ms;
-}
-function updateTimerLock(){
- localStorage.setItem(TIMER_LOCK,JSON.stringify({tabId:TAB_ID,heartbeat:Date.now()}));
+function startAutomaticSession(){
+ const now=Date.now();
+ try{
+  const lock=JSON.parse(localStorage.getItem(LOCK_KEY)||"null");
+  if(lock && lock.tab!==TAB_ID && now-Number(lock.at)<45000){
+   $("timerMessage").textContent="Study tracking is already active in another tab on this device. Close that tab or use it to continue.";
+   return;
+  }
+ }catch{}
+ // Recover at most 60 seconds since the last heartbeat if the browser was killed.
+ if(data.runningSince){commitElapsed(60000);}
+ data.runningSince=now;data.activeDate=today();data.manualPause=false;
+ localStorage.setItem(HEARTBEAT,String(now));
+ localStorage.setItem(LOCK_KEY,JSON.stringify({tab:TAB_ID,at:now}));save();
 }
 function renderTimer(){
  if(data.week!==currentWeek()){
-  data.week=currentWeek();
-  data.entries={};
-  data.weeklyBonus=[];
-  save();
+  data.week=currentWeek();data.entries={};data.weeklyBonus=[];save();
  }
  const total=totalTime(),pct=Math.min(100,total/TARGET*100);
  $("clock").textContent=format(total);
  $("weekly").textContent=Math.floor(total/3600000)+"h "+Math.floor(total%3600000/60000)+"m";
- const todayTotal=Number(data.entries[today()]||0);
- $("dailyStudy").textContent="Today: "+Math.floor(todayTotal/3600000)+"h "+Math.floor(todayTotal%3600000/60000)+"m / 2h";
  $("progress").style.width=pct+"%";
  $("ring").style.setProperty("--progress",pct+"%");
- $("start").disabled=timerActive || timerBlockedByOtherTab;
- $("pause").disabled=!timerActive;
- if(timerBlockedByOtherTab){
-  $("timerMessage").textContent="The study timer is already active in another Academy tab on this device. Close that tab or wait for it to become inactive.";
- }else if(timerActive){
-  $("timerMessage").textContent=total>=TARGET?"Weekly target achieved!":"Study timer is running while this Academy page is visible.";
- }else{
-  $("timerMessage").textContent=total>=TARGET?"Weekly target achieved! +200 XP bonus available.":"Timer paused. It will resume automatically when you return to this page.";
- }
+ $("timerMessage").textContent=total>=TARGET?"Weekly target achieved! +200 XP bonus earned.":"Automatic study tracking is active while this page is visible. Weekly goal: 14 hours.";
+ $("start").hidden=!!data.runningSince;
+ $("pause").disabled=!data.runningSince;
  if(total>=TARGET && !data.weeklyBonus.includes(data.week)){
-  data.weeklyBonus.push(data.week);
-  data.xp+=200;
-  save();
-  renderRewards();
-  $("timerMessage").textContent="Weekly target achieved! +200 XP awarded. Excellent work!";
+  data.weeklyBonus.push(data.week);data.xp+=200;save();renderRewards();
  }
 }
-function startTimer(){
- if(document.hidden)return;
- const lock=readTimerLock();
- if(lock && lock.tabId!==TAB_ID && Date.now()-Number(lock.heartbeat||0)<TIMER_LEASE_MS){
-  timerBlockedByOtherTab=true;
-  timerActive=false;
-  renderTimer();
-  return;
- }
- timerBlockedByOtherTab=false;
- timerActive=true;
- timerLastTick=Date.now();
- updateTimerLock();
- if(!ownsTimerLock()){
-  timerActive=false;
-  timerBlockedByOtherTab=true;
-  renderTimer();
-  return;
- }
- data.runningSince=timerLastTick;
- save();
- renderTimer();
-}
-function stopTimer(){
- if(timerActive){
-  const now=Date.now();
-  addElapsed(Math.min(2000,Math.max(0,now-timerLastTick)));
- }
- timerActive=false;
- timerLastTick=0;
- data.runningSince=null;
- if(ownsTimerLock())localStorage.removeItem(TIMER_LOCK);
- save();
- renderTimer();
-}
-function timerPulse(){
- if(!timerActive){
-  if(timerBlockedByOtherTab){
-   const lock=readTimerLock();
-   if(!lock || Date.now()-Number(lock.heartbeat||0)>=TIMER_LEASE_MS){
-    timerBlockedByOtherTab=false;
-    startTimer();
-   }
-  }
-  return;
- }
- if(document.hidden){stopTimer();return;}
- if(!ownsTimerLock()){
-  timerActive=false;
-  data.runningSince=null;
-  save();
-  renderTimer();
-  return;
- }
- const now=Date.now();
- addElapsed(Math.min(2000,Math.max(0,now-timerLastTick)));
- timerLastTick=now;
- updateTimerLock();
- data.runningSince=now;
- save();
- renderTimer();
-}
-$("start").onclick=startTimer;
-$("pause").onclick=stopTimer;
+$("start").onclick=()=>{if(!data.runningSince && !data.manualPause){startAutomaticSession();renderTimer();}};
+$("pause").onclick=()=>{if(data.runningSince){data.manualPause=true;commitElapsed(60000);save();renderTimer();}};
 $("reset").onclick=()=>{
  if(confirm("Reset this week's study time? Your XP and achievements will remain.")){
-  if(timerActive)stopTimer();
-  data.entries={};data.runningSince=null;data.activeDate=null;
-  data.week=currentWeek();data.weeklyBonus=[];
-  save();renderTimer();
+  data.entries={};data.runningSince=null;data.activeDate=null;data.week=currentWeek();data.weeklyBonus=[];
+  localStorage.removeItem(HEARTBEAT);save();renderTimer();
  }
 };
+// Only count active, visible study time. Hidden tabs pause immediately.
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){commitElapsed(60000);renderTimer();}
+ else if(!data.runningSince && !data.manualPause){startAutomaticSession();renderTimer();}
+});
+window.addEventListener("pagehide",()=>{commitElapsed(60000);});
+window.addEventListener("beforeunload",()=>{commitElapsed(60000);});
+setInterval(()=>{
+ if(data.runningSince){
+  const now=Date.now(),lock=JSON.parse(localStorage.getItem(LOCK_KEY)||"null");
+  if(lock && lock.tab!==TAB_ID && now-Number(lock.at)>=45000){startAutomaticSession();}
+  else if(!lock || lock.tab===TAB_ID){localStorage.setItem(HEARTBEAT,String(now));localStorage.setItem(LOCK_KEY,JSON.stringify({tab:TAB_ID,at:now}));save();}
+ }
+},30000);
+setInterval(renderTimer,1000);
 window.addEventListener("storage",event=>{
- if(event.key===TIMER_LOCK&&!timerActive){
-  const lock=readTimerLock();
-  timerBlockedByOtherTab=!!lock&&lock.tabId!==TAB_ID&&Date.now()-Number(lock.heartbeat||0)<TIMER_LEASE_MS;
-  renderTimer();
+ if(event.key===STORE && event.newValue){
+  try{data=JSON.parse(event.newValue);renderTimer();if(!document.hidden && !data.runningSince && !data.manualPause){const lock=JSON.parse(localStorage.getItem(LOCK_KEY)||"null");if(!lock || Date.now()-Number(lock.at)>=45000)startAutomaticSession();}}catch{}
+ }
+ if(event.key===LOCK_KEY && event.newValue===null && !document.hidden){
+  try{data=JSON.parse(localStorage.getItem(STORE)||"null")||data;}catch{}
+  if(!data.runningSince && !data.manualPause){startAutomaticSession();renderTimer();}
  }
 });
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden)stopTimer();
- else startTimer();
-});
-window.addEventListener("pagehide",stopTimer);
-window.addEventListener("beforeunload",stopTimer);
-window.addEventListener("blur",stopTimer);
-window.addEventListener("focus",()=>{if(!document.hidden)startTimer();});
-
-// Recover at most two minutes from an old manual timer. This avoids counting
-// hours while a closed browser was not actually being used for study.
-if(data.runningSince){
- const recovered=Math.min(120000,Math.max(0,Date.now()-Number(data.runningSince)));
- if(recovered)addElapsed(recovered);
- data.runningSince=null;data.activeDate=null;save();
-}
+startAutomaticSession();
 renderTimer();
-if(!document.hidden)startTimer();
-timerInterval=setInterval(timerPulse,1000);
 
 function renderRewards(){
  const xp=data.xp;
@@ -713,10 +606,10 @@ $("grade").onclick=()=>{
 };
 
 $("saveCtf").onclick=()=>{
- localStorage.setItem(CTF_NOTE,$("ctfNotes").value);
+ localStorage.setItem("apostleAcademyCtfNotes_"+window.__academyUser.id,$("ctfNotes").value);
  $("ctfMessage").textContent="Your challenge notes have been saved.";
 };
-$("ctfNotes").value=localStorage.getItem(CTF_NOTE)||"";
+$("ctfNotes").value=localStorage.getItem("apostleAcademyCtfNotes_"+window.__academyUser.id)||"";
 $("finishCtf").onclick=()=>{
  if(data.ctfDone){$("ctfMessage").textContent="CTF reward already claimed.";return;}
  if($("ctfNotes").value.trim().length<30){
@@ -728,6 +621,10 @@ $("finishCtf").onclick=()=>{
  $("ctfMessage").textContent="CTF completion recorded. +50 XP awarded. Keep your reasoning for review.";
 };
 
+if(!localStorage.getItem(NOTE)){
+ const oldJournal=localStorage.getItem("apostleAcademyJournal_v2_"+window.__academyUser.id);
+ if(oldJournal!==null)localStorage.setItem(NOTE,oldJournal);
+}
 $("notes").value=localStorage.getItem(NOTE)||"";
 $("saveNotes").onclick=()=>{
  localStorage.setItem(NOTE,$("notes").value);
@@ -735,23 +632,14 @@ $("saveNotes").onclick=()=>{
 };
 
 $("export").onclick=()=>{
- if(timerActive)stopTimer();
- const lessonNotes={};
- const notePrefix="ap_notes_"+window.__academyUser.id+"_";
- for(let i=0;i<localStorage.length;i++){
-  const key=localStorage.key(i);
-  if(key&&key.startsWith(notePrefix))lessonNotes[key.slice(notePrefix.length)]=localStorage.getItem(key);
+ if(data.runningSince){
+  const elapsed=Math.max(0,Date.now()-data.runningSince);
+  const key=data.activeDate||today();
+  data.entries[key]=(data.entries[key]||0)+elapsed;
+  data.runningSince=null;data.activeDate=null;localStorage.removeItem(HEARTBEAT);save();startAutomaticSession();renderTimer();
  }
- const backup={
-  exportedAt:new Date().toISOString(),
-  account:window.__academyUser.email||"",
-  academy:data,
-  journal:localStorage.getItem(NOTE)||"",
-  ctfNotes:localStorage.getItem(CTF_NOTE)||"",
-  courseLibrary:localStorage.getItem("apostleAcademyLibrary_v1_"+window.__academyUser.id)||"{}",
-  portalProgress:localStorage.getItem("ap_academy_v1_"+window.__academyUser.id)||"{}",
-  lessonNotes
- };
+ const backupData={...data,runningSince:null,activeDate:null};
+ const backup={exportedAt:new Date().toISOString(),academy:backupData,journal:localStorage.getItem(NOTE)||"",ctfNotes:localStorage.getItem("apostleAcademyCtfNotes_"+window.__academyUser.id)||""};
  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
  const a=document.createElement("a");
  a.href=URL.createObjectURL(blob);
@@ -761,7 +649,6 @@ $("export").onclick=()=>{
 };
 })();
 </script>
-<script src="./academy/learning-library.js"></script>
 <!-- APOSTLE_MAYA_STUDIO_V1 -->
 <style>
 #mayaStudio{margin:24px auto;padding:20px;background:#fff;border:1px solid #dfd0f3;border-radius:19px;box-shadow:0 8px 25px #39206412;color:#302044}
